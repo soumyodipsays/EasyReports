@@ -1,0 +1,100 @@
+﻿@model EasyReport.Models.GranteeModel
+@{
+    ViewBag.Title = "Grantee_Home";
+}
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 280px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+            .card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            }
+
+            .card h2 {
+                margin-bottom: 15px;
+                color: #333;
+            }
+
+            .card p {
+                color: #666;
+                font-size: 15px;
+                line-height: 1.5;
+            }
+
+            .card a {
+                display: inline-block;
+                margin-top: 20px;
+                padding: 10px 18px;
+                background: #007bff;
+                color: #fff;
+                text-decoration: none;
+                border-radius: 6px;
+                font-size: 14px;
+            }
+
+                .card a:hover {
+                    background: #0056b3;
+                }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Schools Card -->
+        <div class="card">
+            <h2>🏫</h2>
+            @Html.ActionLink("Schools", "Home", "School", new { id = Model.Id }, null)
+        </div>
+
+        <!-- Sites Card -->
+        <div class="card">
+            <h2>🏢</h2>
+            @Html.ActionLink("Sites", "Home", "Grantee", new { id = Model.Id }, null)
+        </div>
+
+        <!-- Programs Card -->
+        <div class="card">
+            <h2>👨🏻‍💻</h2>
+            @Html.ActionLink("Programs", "Create", "Program", new { granteeId = Model.Id }, null)
+        </div>
+    </div>
+
+</body>
+</html>
+

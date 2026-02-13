@@ -1,0 +1,26 @@
+﻿@model List<EasyReport.Models.SchoolsModel>
+
+@if (Model != null && Model.Count > 0)
+{
+    <div class="row">
+        @foreach (var school in Model)
+        {
+            <div class="col-md-6">
+                <div class="checkbox">
+                    <label>
+                        <input type="checkbox" name="SelectedSchoolIds" value="@school.Id" />
+                        <strong>@school.SchoolName</strong>
+                        <br />
+                        <small class="text-muted">@school.District</small>
+                    </label>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">
+        No schools found for this Site.
+    </div>
+}

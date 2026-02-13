@@ -1,0 +1,85 @@
+﻿@model EasyReport.Models.ProgramModel
+
+@{ ViewBag.Title = "Create Program"; }
+
+<h2>Create New Program</h2>
+
+@using (Html.BeginForm("Create", "Program", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.GranteeId)
+
+    <div class="row">
+        <div class="col-md-12 form-group">
+            <label>Program Name</label>
+            @Html.TextBoxFor(m => m.ProgramName, new { @class = "form-control", placeholder = "e.g. School Year 2025-2026" })
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 form-group">
+            <label>Start Date</label>
+            @Html.EditorFor(m => m.StartDate, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+        </div>
+        <div class="col-md-6 form-group">
+            <label>End Date</label>
+            @Html.EditorFor(m => m.EndDate, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+        </div>
+    </div>
+
+    <hr />
+
+    <div class="panel panel-default">
+        <div class="panel-heading">Select Schools</div>
+        <div class="panel-body">
+            <div class="form-group">
+                <label>Filter by Site:</label>
+                @Html.DropDownListFor(m => m.SelectedSiteId,
+                                      new SelectList(Model.AvailableSites, "Id", "SiteName"),
+                                      "-- Select a Site --",
+                                      new { @class = "form-control", id = "SiteDropdown" })
+            </div>
+
+            <hr />
+
+            <div id="school-checkbox-container">
+                <p class="text-muted text-center">Please select a site to view available schools.</p>
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-lg">Create Program</button>
+}
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+
+        // Listen for changes on the Dropdown
+        $("#SiteDropdown").change(function () {
+            var siteId = $(this).val();
+
+            if (siteId) {
+                // Show loading text
+                $("#school-checkbox-container").html("<p class='text-center'>Loading schools...</p>");
+
+                // Call the Controller
+                $.ajax({
+                    url: '@Url.Action("GetSchoolsBySite", "Program")',
+                    type: "POST",
+                    data: { siteId: siteId },
+                    success: function (result) {
+                        // Put the returned HTML into the container
+                        $("#school-checkbox-container").html(result);
+                    },
+                    error: function () {
+                        alert("Error loading schools.");
+                    }
+                });
+            } else {
+                $("#school-checkbox-container").html("<p class='text-muted text-center'>Please select a site.</p>");
+            }
+        });
+
+    });
+</script>

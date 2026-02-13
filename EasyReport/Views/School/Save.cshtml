@@ -1,0 +1,88 @@
+﻿@model EasyReport.Models.SchoolsModel
+
+@{
+    ViewBag.Title = "Save";   
+
+    Model.Id = 0;
+
+}
+
+<h2>Save</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>School</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.SchoolName, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(m => m.SchoolName, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.District, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(m => m.District, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Zip, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(m => m.Zip, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("School Type", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(
+                    m => m.SchoolTypeId,
+                    (SelectList)ViewBag.SchoolTypes,
+                    "-- Select School Type --",
+                    new { @class = "form-control" }
+                )
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Grades Served</label>
+            <div class="col-md-10">
+                <div class="row">
+                    @for (int i = 0; i < Model.AvailableGrades.Count; i++)
+                    {
+                        var gradeId = Model.AvailableGrades[i].Id;
+                        <div class="col-md-3">
+                            <label>
+                                <input type="checkbox"
+                                       name="SelectedGradeIds"
+                                       value="@gradeId"
+                                       @(Model.SelectedGradeIds?.Contains(gradeId) == true ? "checked" : "") />
+                                @Model.AvailableGrades[i].GradeName
+                            </label>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit"
+                       value="@(Model.Id == 0 ? "Create" : "Update")"
+                       class="btn btn-success" />
+            </div>
+        </div>
+    </div>
+}
+
+
+<div>
+    @Html.ActionLink("Cancel", "Home", "School", new { id = Model.GranteeId }, new { @class = "btn btn-primary" })
+</div>

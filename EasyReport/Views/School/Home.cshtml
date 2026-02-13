@@ -1,0 +1,46 @@
+﻿@model IEnumerable<EasyReport.Models.SchoolsModel>
+
+@{
+    ViewBag.Title = "Home";
+}
+
+<h2>Home</h2>
+
+<div style="display: flex; justify-content:space-between;">
+    <p>
+        @Html.ActionLink("+ Create School", "Save", "School", new { GranteeId = ViewBag.GranteeId }, new { @class = "btn btn-success" })
+    </p>
+    <p>
+        @Html.ActionLink("link with sites", "LinkWithSite", "School", new { id = ViewBag.GranteeId }, new { @class = "btn btn-success" })
+    </p>
+</div>
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>
+            @Html.DisplayNameFor(model => model.FirstOrDefault().SchoolName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FirstOrDefault().District)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>@item.Id</td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SchoolName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.District)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit","School", new { id=item.Id }, new {@class = "btn btn-success"}) |
+            @Html.ActionLink("Details", "Details", "School", new { id=item.Id }, new { @class = "btn btn-primary" }) |
+            @Html.ActionLink("Delete", "Delete","School", new { id=item.Id, GranteeId = ViewBag.GranteeId }, new { @class = "btn btn-danger" })
+        </td>
+    </tr>
+}
+
+</table>

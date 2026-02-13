@@ -1,0 +1,96 @@
+﻿@model EasyReport.Models.SchoolsModel
+
+@{
+    ViewBag.Title = "School Details";
+}
+
+<div class="container" style="margin-top: 20px;">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title" style="font-weight: bold;">
+                <i class="glyphicon glyphicon-education"></i> @Model.SchoolName
+            </h3>
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4 class="text-primary">General Information</h4>
+                    <hr style="margin-top: 5px;" />
+
+                    <dl class="dl-horizontal">
+                        <dt>School Type:</dt>
+                        <dd><span class="label label-info">@Model.SchoolTypeName</span></dd>
+
+                        <dt>District:</dt>
+                        <dd>@Model.District</dd>
+                        <dt>Assigned Site:</dt>
+                        <dd>
+                            @if (!string.IsNullOrEmpty(Model.SiteName))
+                            {
+                                <strong class="text-success">
+                                    <i class="glyphicon glyphicon-home"></i> @Model.SiteName
+                                </strong>
+                            }
+                            else
+                            {
+                                <span class="text-muted">
+                                    <i class="glyphicon glyphicon-ban-circle"></i> Not Linked
+                                </span>
+                            }
+                        </dd>
+                        <dt>Zip Code:</dt>
+                        <dd>@Model.Zip</dd>
+
+                        <dt>Grantee ID:</dt>
+                        <dd>
+                            <span class="text-muted">#@Model.GranteeId</span>
+                        </dd>
+                    </dl>
+
+                </div>
+
+                <div class="col-md-6">
+                    <h4 class="text-primary">Academics</h4>
+                    <hr style="margin-top: 5px;" />
+
+                    <div style="margin-bottom: 10px;">
+                        <strong>Grades Served:</strong>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.GradesServed))
+                    {
+                        // Split the string "1, 2, 5" into a list to style them individually
+                        var grades = Model.GradesServed.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+
+                        <div class="grade-badges">
+                            @foreach (var grade in grades)
+                            {
+                                // Clean up whitespace and display as a badge
+                                <span class="badge" style="background-color: #5cb85c; padding: 8px 12px; margin-right: 5px; font-size: 14px;">
+                                    @grade.Trim()
+                                </span>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            No grades currently assigned to this school.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-footer">
+            <div class="row">
+                <div class="col-md-12">
+                    <a href="@Url.Action("Edit", "School", new { id = Model.Id })" class="btn btn-primary">
+                        <i class="glyphicon glyphicon-pencil"></i> Edit School
+                    </a>
+
+                    <a href="@Url.Action("Home", "Grantee", new { id = Model.GranteeId })" class="btn btn-default pull-right">
+                        &larr; Back to Grantee Dashboard
+                    </a>
+                </div>
